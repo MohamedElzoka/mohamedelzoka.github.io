@@ -86,6 +86,8 @@
         <article class="proj">
           <div class="proj-head"><h3>FinRAG</h3></div>
           <p>Question answering over financial documents. Six agents plan the search, retrieve from ChromaDB, read the passages with a fine-tuned LLaMA 3, check the answer against the sources, and only then write it out with the citations behind it.</p>
+          <p class="result"><b>Tested</b>On 20 questions over a public 10-K: 14 answers fully supported by the retrieved source.</p>
+          <p class="note">Corpus: Apple's FY2026 Form 10-K from SEC EDGAR. Generation runs against a hosted model; the local fine-tuned LLaMA 3 weights need a GPU.</p>
           <p class="meta">LLaMA 3 · LangGraph · ChromaDB · FastAPI · Streamlit · <a class="repo" href="https://github.com/MohamedElzoka/FinRAG-Agentic-Financial-Intelligence-System" target="_blank" rel="noopener">Repository</a></p>
           <p class="need"><b>To run</b>Gated LLaMA 3 weights, a GPU and a Hugging Face token.</p>
           <figure>
@@ -99,14 +101,18 @@
             </div>
             <figcaption class="caption"><b>Figure 1</b> The pipeline, as it runs in the repository: six agents, each one able to stop the answer before a reader sees it.</figcaption>
           </figure>
+          <p class="demo"><a href="assets/finrag_demo.gif" target="_blank" rel="noopener">Watch demo<span class="fmt">GIF</span></a></p>
         </article>
 
         <article class="proj">
           <div class="proj-head"><h3>DEPI AI Mentor</h3></div>
           <p>Eight agents that take a Digital Egypt Pioneers student from first assessment to a learning plan: retrieval over the course material, assignments, evaluation, interview practice and career guidance, routed by a supervisor graph on FastAPI and PostgreSQL. I coordinated the programme it was built for.</p>
+          <p class="result"><b>Tested</b>On 20 student questions: 15 answers fully supported by the retrieved knowledge-base source, 5 more supported on the main point.</p>
+          <p class="note">Runs against a hosted model.</p>
           <p class="meta">LangGraph · FastAPI · PostgreSQL · ChromaDB · Streamlit · <a class="repo" href="https://github.com/MohamedElzoka/DEPI-AI-Mentor" target="_blank" rel="noopener">Repository</a></p>
           <p class="need"><b>To run</b>A first turn and the tests run without a key; answering needs an OpenAI key.</p>
           <p class="agents"><span class="label">The eight</span> Assessment · Learning path · Retrieval · Assignments · Evaluation · Adaptive learning · Interview practice · Career guidance</p>
+          <p class="demo"><a href="assets/depi_demo.gif" target="_blank" rel="noopener">Watch demo<span class="fmt">GIF</span></a></p>
         </article>
 
         <article class="proj">
