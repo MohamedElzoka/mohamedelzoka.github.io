@@ -22,7 +22,7 @@
       <p class="runhead"><span><span class="dot"></span>Cairo, Egypt</span><span class="sep">/</span><span>December 2026</span></p>
       <h1 class="name">Mohamed<br>Ayman<br>Elzoka</h1>
       <p class="role">AI engineer and teaching assistant</p>
-      <p class="intro">I teach Python and artificial intelligence to undergraduates at May University in Cairo. I also build LLM systems: retrieval, agents, and the services that carry them. It is one job in two rooms. A student who is stuck and a model that answers without evidence fail the same way, and both are fixed the same way: check the claim against the thing itself.</p>
+      <p class="intro">I teach Python and artificial intelligence at May University in Cairo, and I build LLM systems: retrieval, agents, and the services that carry them. One job in two rooms. A student who is stuck and a model that answers without evidence fail the same way, and both are fixed the same way: check the claim against the thing itself.</p>
     </div>
     <figure class="plate">
       <img src="assets/portrait.jpg" alt="Mohamed Ayman at a desk in a blue jacket, hands folded, a name plate in front of him reading Mohamed Ayman, Teaching Assistant.">
@@ -35,10 +35,11 @@
     <ul>
       <li><a href="#now"><span>01</span>What I do</a></li>
       <li><a href="#work"><span>02</span>Selected work</a></li>
-      <li><a href="#teach"><span>03</span>How I teach</a></li>
-      <li><a href="#record"><span>04</span>Where I have worked</a></li>
-      <li><a href="#tools"><span>05</span>Tools</a></li>
-      <li><a href="#study"><span>06</span>Study</a></li>
+      <li><a href="#research"><span>03</span>Research</a></li>
+      <li><a href="#teach"><span>04</span>How I teach</a></li>
+      <li><a href="#record"><span>05</span>Where I have worked</a></li>
+      <li><a href="#tools"><span>06</span>Tools</a></li>
+      <li><a href="#study"><span>07</span>Study</a></li>
     </ul>
   </nav>
 
@@ -63,13 +64,17 @@
         <div class="split">
           <div>
             <h3>Teaching</h3>
-            <p>I am a teaching assistant in the Faculty of Computers and Artificial Intelligence at May University in Cairo, since September 2026. I take the Python and AI labs, write the practice sets and answer keys, set the assessments and grade what comes back. I also lead Conestella, the faculty's competitive programming community, and prepare its teams for the ICPC.</p>
+            <ul class="facts">
+              <li><b>Three years</b><span>teaching</span></li>
+              <li><b>1,000+</b><span>students trained</span></li>
+            </ul>
+            <p>Over a thousand students trained across Egypt's MCIT programmes, May University and Coach Academy. I am a teaching assistant in the Faculty of Computers and Artificial Intelligence at May University in Cairo, since September 2026, where I take the Python and AI labs, write the practice sets and answer keys, set the assessments and grade what comes back. I also lead Conestella, the faculty's competitive programming community, and prepare its teams for the ICPC.</p>
             <p>Since June 2026 I have mentored the instructors who deliver Egypt's MCIT programmes DEMI and DECI at iSchool, sitting in on their live sessions and writing up what to change.</p>
           </div>
           <div>
             <h3>Building</h3>
             <p>I build LLM systems end to end. FinRAG answers questions over financial documents: a fine-tuned LLaMA 3 plans the search, ChromaDB returns the passages, and the answer is checked against them before it is written. DEPI AI Mentor runs eight agents over the same idea for a student instead of a document, from first assessment to a learning plan, on FastAPI and PostgreSQL.</p>
-            <p>The rest of the work is smaller and shipped: retrieval services in Docker, a WhatsApp assistant over a custom knowledge base, a dashboard over 74,000 property listings.</p>
+            <p>The rest of the work is smaller and shipped: retrieval services in Docker, a WhatsApp assistant over a custom knowledge base, a dashboard over 74,000 property listings. Forty-one public repositories on GitHub.</p>
           </div>
         </div>
       </div>
@@ -82,8 +87,9 @@
 
         <article class="proj">
           <div class="proj-head"><h3>FinRAG</h3></div>
-          <p>Question answering over financial documents. A fine-tuned LLaMA 3 plans the search, the pipeline retrieves from ChromaDB and checks the evidence, and the answer only ships with the passages behind it.</p>
+          <p>Question answering over financial documents. Six agents plan the search, retrieve from ChromaDB, read the passages with a fine-tuned LLaMA 3, check the answer against the sources, and only then write it out with the citations behind it.</p>
           <p class="meta">LLaMA 3 · LangGraph · ChromaDB · FastAPI · Streamlit · <a class="repo" href="https://github.com/MohamedElzoka/FinRAG-Agentic-Financial-Intelligence-System" target="_blank" rel="noopener">Repository</a></p>
+          <p class="need"><b>To run</b>Gated LLaMA 3 weights, a GPU and a Hugging Face token.</p>
           <figure>
             <div class="pipeline">
               <div><span class="step">1 Orchestrator</span><p>Routes the question and holds the run.</p></div>
@@ -93,20 +99,21 @@
               <div><span class="step">5 Validation</span><p>Checks the answer against the source.</p></div>
               <div><span class="step">6 Synthesis</span><p>Writes it out with the citations.</p></div>
             </div>
-            <figcaption class="caption"><b>Figure 1</b> The pipeline, as it runs in the repository: six stages, each one able to stop the answer before a reader sees it.</figcaption>
+            <figcaption class="caption"><b>Figure 1</b> The pipeline, as it runs in the repository: six agents, each one able to stop the answer before a reader sees it.</figcaption>
           </figure>
         </article>
 
         <article class="proj">
           <div class="proj-head"><h3>DEPI AI Mentor</h3></div>
-          <p>Eight agents that take a Digital Egypt Pioneers student from first assessment to a learning plan: retrieval over the course material, assignments, evaluation, interview practice and career guidance. I coordinated the programme it was built for.</p>
-          <p class="meta">LangGraph · FastAPI · PostgreSQL · Streamlit · <a class="repo" href="https://github.com/MohamedElzoka/DEPI-AI-Mentor" target="_blank" rel="noopener">Repository</a></p>
-          <p class="agents"><span class="label">The eight</span> Supervisor · Assessment · Learning path · Retrieval · Assignments · Evaluation · Interview practice · Career guidance</p>
+          <p>Eight agents that take a Digital Egypt Pioneers student from first assessment to a learning plan: retrieval over the course material, assignments, evaluation, interview practice and career guidance, routed by a supervisor graph on FastAPI and PostgreSQL. I coordinated the programme it was built for.</p>
+          <p class="meta">LangGraph · FastAPI · PostgreSQL · ChromaDB · Streamlit · <a class="repo" href="https://github.com/MohamedElzoka/DEPI-AI-Mentor" target="_blank" rel="noopener">Repository</a></p>
+          <p class="need"><b>To run</b>A first turn and the tests run without a key; answering needs an OpenAI key.</p>
+          <p class="agents"><span class="label">The eight</span> Assessment · Learning path · Retrieval · Assignments · Evaluation · Adaptive learning · Interview practice · Career guidance</p>
         </article>
 
         <article class="proj">
           <div class="proj-head"><h3>UAE property market dashboard</h3></div>
-          <p>74,000 UAE property listings cleaned, modelled and reported in Power BI. The encoding, outlier handling and feature selection were done in Python first, then the report was built over the result.</p>
+          <p>74,000 UAE property listings cleaned, modelled and reported in Power BI. The encoding, outlier handling and feature selection were done in Python first, then the report was built over the result: rent by city and district, days on market, price per square foot.</p>
           <p class="meta">Power BI · pandas · <a class="repo" href="https://github.com/MohamedElzoka/UAE-Real-Estate-PowerBI-Dashboard" target="_blank" rel="noopener">Repository</a></p>
         </article>
 
@@ -120,28 +127,42 @@
           <figcaption class="caption"><b>Figure 3</b> The same model by location: 73,742 listings across the emirates, Dubai at 34,250. Average rent by district, days on market, price per square foot.<span class="swipe">Swipe the image to see the whole report.</span></figcaption>
         </figure>
 
-        <article class="proj">
-          <div class="proj-head"><h3>AI RAG Assistant</h3></div>
-          <p>A document QA service: chunking, embeddings, vector search, streamed answers and structured output behind one REST API. Runs on OpenAI or on a local Ollama model behind one interface.</p>
-          <p class="meta">FastAPI · Docker · ChromaDB · Ollama · <a class="repo" href="https://github.com/MohamedElzoka/AI-RAG-Assistant" target="_blank" rel="noopener">Repository</a></p>
-        </article>
+        <h3 class="minor-head">Also shipped</h3>
+        <ul class="minor">
+          <li>
+            <span class="nm">AI RAG Assistant</span>
+            <span class="d">Document QA as a REST API, OpenAI or local Ollama. 22 tests pass offline; answering needs a model.</span>
+            <a class="repo" href="https://github.com/MohamedElzoka/AI-RAG-Assistant" target="_blank" rel="noopener">Repository</a>
+          </li>
+          <li>
+            <span class="nm">AI WhatsApp RAG Assistant</span>
+            <span class="d">The same retrieval through the WhatsApp Cloud API; needs PostgreSQL, Redis and API credentials.</span>
+            <a class="repo" href="https://github.com/MohamedElzoka/AI-Whatsapp-RAG-Assistant" target="_blank" rel="noopener">Repository</a>
+          </li>
+          <li>
+            <span class="nm">IMATOR.AI</span>
+            <span class="d">Text to image with diffusion models, shipped as a Flutter app.</span>
+            <span class="repo-none">Course project</span>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-        <article class="proj">
-          <div class="proj-head"><h3>AI WhatsApp RAG Assistant</h3></div>
-          <p>The same retrieval, delivered where the question is asked: answers over a custom knowledge base, served through the WhatsApp Cloud API.</p>
-          <p class="meta">Qdrant · FastAPI · WhatsApp Cloud API · <a class="repo" href="https://github.com/MohamedElzoka/AI-Whatsapp-RAG-Assistant" target="_blank" rel="noopener">Repository</a></p>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head"><h3>IMATOR.AI</h3></div>
-          <p>Text to image with diffusion models, deployed as a mobile app with Flutter.</p>
-          <p class="meta">Diffusion models · Flutter</p>
-        </article>
+    <section class="sec" id="research">
+      <div class="rail" aria-hidden="true">03</div>
+      <div>
+        <h2>Research</h2>
+        <ul class="paper">
+          <li>
+            <p class="title">Customer Segmentation from Online Reviews with Evidence-Verified Large Language Model Profiles: Position Bias and Leakage-Free Evaluation</p>
+            <p class="where"><span class="status">Under review</span> IICC 2027, the ICEENG International Conference for Innovations in Intelligent Computing and Cybersecurity. Five authors, me second. The paper builds customer segments from review text with LLM-written profiles, checks every profile claim against the reviews behind it, and measures how much the result moves when the model sees the reviews in a different order.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="sec" id="teach">
-      <div class="rail" aria-hidden="true">03</div>
+      <div class="rail" aria-hidden="true">04</div>
       <div>
         <h2>How I teach</h2>
         <ul class="method">
@@ -156,14 +177,14 @@
             <span class="n">2</span>
             <div>
               <h3>Sit in the session, not the syllabus.</h3>
-              <p>At iSchool I review other instructors' live sessions against the programme's quality standards, then coach them on explanation, pacing and engagement. The notes go back to the academic and quality teams.</p>
+              <p>At iSchool I review other instructors' live sessions against the programme's standards, then coach them on explanation, pacing and engagement.</p>
             </div>
           </li>
           <li>
             <span class="n">3</span>
             <div>
               <h3>Judge the model, not the demo.</h3>
-              <p>I supervise machine learning and data science projects, and I push teams on the three decisions that settle the result: what the problem is, which model fits it, and how you know it worked.</p>
+              <p>I supervise machine learning and data science projects, and I push teams on what the problem is, which model fits it, and how you know it worked.</p>
             </div>
           </li>
         </ul>
@@ -171,7 +192,7 @@
     </section>
 
     <section class="sec" id="record">
-      <div class="rail" aria-hidden="true">04</div>
+      <div class="rail" aria-hidden="true">05</div>
       <div>
         <h2>Where I have worked</h2>
         <ul class="rows rows-record">
@@ -186,7 +207,7 @@
     </section>
 
     <section class="sec" id="tools">
-      <div class="rail" aria-hidden="true">05</div>
+      <div class="rail" aria-hidden="true">06</div>
       <div>
         <h2>Tools</h2>
         <ul class="rows rows-tools">
@@ -200,7 +221,7 @@
     </section>
 
     <section class="sec" id="study">
-      <div class="rail" aria-hidden="true">06</div>
+      <div class="rail" aria-hidden="true">07</div>
       <div>
         <h2>Study</h2>
         <ul class="rows rows-study">
