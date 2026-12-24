@@ -187,6 +187,62 @@ a { color: inherit; }
   text-align: right;
 }
 
+/* ---------- Ledger ---------- */
+.ledger {
+  margin-top: 46px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ledger li {
+  padding: 18px 26px 20px;
+  border-left: 1px solid var(--rule);
+}
+.ledger li:first-child { border-left: 0; padding-left: 0; }
+.ledger li:last-child { padding-right: 0; }
+
+.ledger .label { display: block; margin-bottom: 12px; }
+
+.lg-fig {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lg-note {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 21px;
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+
+.lg-link {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--accent);
+  font-size: 10.5px;
+  line-height: 16px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  transition: color 160ms ease;
+}
+.lg-link:hover { color: var(--accent); }
+
 /* ---------- Contents ---------- */
 .toc {
   display: flex;
@@ -737,6 +793,10 @@ figure { margin: 0; }
   .rows-record li, .rows-study li { grid-template-columns: 130px minmax(0, 1fr) 170px; }
   .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pipeline > div:nth-child(3n + 1) { border-left: 0; padding-left: 0; }
+  .ledger ul { grid-template-columns: 1fr; }
+  .ledger li { border-left: 0; padding: 16px 0 18px; border-top: 1px solid var(--rule); }
+  .ledger li:first-child { border-top: 0; padding-top: 18px; }
+  .lg-note { max-width: none; }
   .pipeline > div:nth-child(3n) { padding-right: 0; }
   .pipeline > div:nth-child(n + 4) { border-top: 1px solid var(--rule); }
 }
@@ -756,6 +816,7 @@ figure { margin: 0; }
   .role { margin-top: 24px; }
   .intro { font-size: 16.5px; line-height: 28px; max-width: none; }
 
+  .lg-fig { font-size: 22px; }
   .toc { margin-top: 34px; gap: 8px 18px; }
   .toc ul { gap: 8px 18px; }
 
