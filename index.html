@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Ayman Elzoka · AI engineer and teaching assistant</title>
+<meta name="description" content="Mohamed Ayman Elzoka teaches Python and artificial intelligence at May University in Cairo, and builds LLM systems: retrieval, agents and the services that carry them.">
+<meta property="og:title" content="Mohamed Ayman Elzoka">
+<meta property="og:description" content="AI engineer and teaching assistant. Cairo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/portrait.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="cover">
+    <div class="cover-text">
+      <p class="runhead"><span><span class="dot"></span>Cairo, Egypt</span><span class="sep">/</span><span>December 2026</span></p>
+      <h1 class="name">Mohamed<br>Ayman<br>Elzoka</h1>
+      <p class="role">AI engineer and teaching assistant</p>
+      <p class="intro">I teach Python and artificial intelligence to undergraduates at May University in Cairo. I also build LLM systems: retrieval, agents, and the services that carry them. It is one job in two rooms. A student who is stuck and a model that answers without evidence fail the same way, and both are fixed the same way: check the claim against the thing itself.</p>
+    </div>
+    <figure class="plate">
+      <img src="assets/portrait.jpg" alt="Mohamed Ayman at a desk in a blue jacket, hands folded, a name plate in front of him reading Mohamed Ayman, Teaching Assistant.">
+      <figcaption>Cairo, December 2026</figcaption>
+    </figure>
+  </header>
+
+  <nav class="toc" aria-label="Contents">
+    <span class="label">Contents</span>
+    <ul>
+      <li><a href="#now"><span>01</span>What I do</a></li>
+      <li><a href="#work"><span>02</span>Selected work</a></li>
+      <li><a href="#teach"><span>03</span>How I teach</a></li>
+      <li><a href="#record"><span>04</span>Where I have worked</a></li>
+      <li><a href="#tools"><span>05</span>Tools</a></li>
+      <li><a href="#study"><span>06</span>Study</a></li>
+    </ul>
+  </nav>
+
+  <section class="problem" aria-label="The problem">
+    <div class="problem-inner">
+      <span class="label">Problem A</span>
+      <h2>Two jobs,<br>one person.</h2>
+      <dl>
+        <div><dt>Given</dt><dd>A first-year lab that needs a teacher, and a retrieval pipeline that needs an engineer.</dd></div>
+        <div><dt>Asked</dt><dd>Both, from one person, every week.</dd></div>
+        <div><dt>Limits</dt><dd>One calendar, two cities. Cairo for the faculty, Banha for the thesis.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="body">
+
+    <section class="sec" id="now">
+      <div class="rail" aria-hidden="true">01</div>
+      <div>
+        <h2>What I do</h2>
+        <div class="split">
+          <div>
+            <h3>Teaching</h3>
+            <p>I am a teaching assistant in the Faculty of Computers and Artificial Intelligence at May University in Cairo, since September 2026. I take the Python and AI labs, write the practice sets and answer keys, set the assessments and grade what comes back. I also lead Conestella, the faculty's competitive programming community, and prepare its teams for the ICPC.</p>
+            <p>Since June 2026 I have mentored the instructors who deliver Egypt's MCIT programmes DEMI and DECI at iSchool, sitting in on their live sessions and writing up what to change.</p>
+          </div>
+          <div>
+            <h3>Building</h3>
+            <p>I build LLM systems end to end. FinRAG answers questions over financial documents: a fine-tuned LLaMA 3 plans the search, ChromaDB returns the passages, and the answer is checked against them before it is written. DEPI AI Mentor runs eight agents over the same idea for a student instead of a document, from first assessment to a learning plan, on FastAPI and PostgreSQL.</p>
+            <p>The rest of the work is smaller and shipped: retrieval services in Docker, a WhatsApp assistant over a custom knowledge base, a dashboard over 74,000 property listings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="work">
+      <div class="rail" aria-hidden="true">02</div>
+      <div>
+        <h2>Selected work</h2>
+
+        <article class="proj">
+          <div class="proj-head"><h3>FinRAG</h3></div>
+          <p>Question answering over financial documents. A fine-tuned LLaMA 3 plans the search, the pipeline retrieves from ChromaDB and checks the evidence, and the answer only ships with the passages behind it.</p>
+          <p class="meta">LLaMA 3 · LangGraph · ChromaDB · FastAPI · Streamlit · <a class="repo" href="https://github.com/MohamedElzoka/FinRAG-Agentic-Financial-Intelligence-System" target="_blank" rel="noopener">Repository</a></p>
+          <figure>
+            <div class="pipeline">
+              <div><span class="step">1 Orchestrator</span><p>Routes the question and holds the run.</p></div>
+              <div><span class="step">2 Planning</span><p>Breaks a compound question into parts.</p></div>
+              <div><span class="step">3 Retrieval</span><p>Pulls the passages from ChromaDB.</p></div>
+              <div><span class="step">4 Reasoning</span><p>Reads them with the fine-tuned model.</p></div>
+              <div><span class="step">5 Validation</span><p>Checks the answer against the source.</p></div>
+              <div><span class="step">6 Synthesis</span><p>Writes it out with the citations.</p></div>
+            </div>
+            <figcaption class="caption"><b>Figure 1</b> The pipeline, as it runs in the repository: six stages, each one able to stop the answer before a reader sees it.</figcaption>
+          </figure>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>DEPI AI Mentor</h3></div>
+          <p>Eight agents that take a Digital Egypt Pioneers student from first assessment to a learning plan: retrieval over the course material, assignments, evaluation, interview practice and career guidance. I coordinated the programme it was built for.</p>
+          <p class="meta">LangGraph · FastAPI · PostgreSQL · Streamlit · <a class="repo" href="https://github.com/MohamedElzoka/DEPI-AI-Mentor" target="_blank" rel="noopener">Repository</a></p>
+          <p class="agents"><span class="label">The eight</span> Supervisor · Assessment · Learning path · Retrieval · Assignments · Evaluation · Interview practice · Career guidance</p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>UAE property market dashboard</h3></div>
+          <p>74,000 UAE property listings cleaned, modelled and reported in Power BI. The encoding, outlier handling and feature selection were done in Python first, then the report was built over the result.</p>
+          <p class="meta">Power BI · pandas · <a class="repo" href="https://github.com/MohamedElzoka/UAE-Real-Estate-PowerBI-Dashboard" target="_blank" rel="noopener">Repository</a></p>
+        </article>
+
+        <figure class="shot">
+          <img src="assets/dashboard-summary.png" alt="The Power BI executive summary: 74K total listings, 147.93K average annual rent, 98.00K median rent, 21.26 percent furnished, 52 median days on market, with listings by city and average rent by property type.">
+          <figcaption class="caption"><b>Figure 2</b> The dashboard, running. 74K listings, average annual rent 147.93K, median 98.00K, 52 days on market, and a filter panel that drives every visual on the page.<span class="swipe">Swipe the image to see the whole report.</span></figcaption>
+        </figure>
+
+        <figure class="shot">
+          <img src="assets/dashboard-geography.png" alt="The geographic view: a map of the United Arab Emirates with listings plotted, average rent by location as a bar chart, and a table of listings, rent and days on market by emirate.">
+          <figcaption class="caption"><b>Figure 3</b> The same model by location: 73,742 listings across the emirates, Dubai at 34,250. Average rent by district, days on market, price per square foot.<span class="swipe">Swipe the image to see the whole report.</span></figcaption>
+        </figure>
+
+        <article class="proj">
+          <div class="proj-head"><h3>AI RAG Assistant</h3></div>
+          <p>A document QA service: chunking, embeddings, vector search, streamed answers and structured output behind one REST API. Runs on OpenAI or on a local Ollama model behind one interface.</p>
+          <p class="meta">FastAPI · Docker · ChromaDB · Ollama · <a class="repo" href="https://github.com/MohamedElzoka/AI-RAG-Assistant" target="_blank" rel="noopener">Repository</a></p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>AI WhatsApp RAG Assistant</h3></div>
+          <p>The same retrieval, delivered where the question is asked: answers over a custom knowledge base, served through the WhatsApp Cloud API.</p>
+          <p class="meta">Qdrant · FastAPI · WhatsApp Cloud API · <a class="repo" href="https://github.com/MohamedElzoka/AI-Whatsapp-RAG-Assistant" target="_blank" rel="noopener">Repository</a></p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head"><h3>IMATOR.AI</h3></div>
+          <p>Text to image with diffusion models, deployed as a mobile app with Flutter.</p>
+          <p class="meta">Diffusion models · Flutter</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="teach">
+      <div class="rail" aria-hidden="true">03</div>
+      <div>
+        <h2>How I teach</h2>
+        <ul class="method">
+          <li>
+            <span class="n">1</span>
+            <div>
+              <h3>Write the material, not just the slides.</h3>
+              <p>A Python refresher, data cleaning sets, pandas practice, homework and answer keys. If a student misses a lab, what they revise from is what I wrote.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">2</span>
+            <div>
+              <h3>Sit in the session, not the syllabus.</h3>
+              <p>At iSchool I review other instructors' live sessions against the programme's quality standards, then coach them on explanation, pacing and engagement. The notes go back to the academic and quality teams.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n">3</span>
+            <div>
+              <h3>Judge the model, not the demo.</h3>
+              <p>I supervise machine learning and data science projects, and I push teams on the three decisions that settle the result: what the problem is, which model fits it, and how you know it worked.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="record">
+      <div class="rail" aria-hidden="true">04</div>
+      <div>
+        <h2>Where I have worked</h2>
+        <ul class="rows rows-record">
+          <li><span class="period"><span class="dot"></span>Sep 2026 to now</span><span>Teaching assistant, artificial intelligence</span><span class="place">May University in Cairo</span></li>
+          <li><span class="period"><span class="dot"></span>Jun 2026 to now</span><span>Instructor mentor, DEMI and DECI</span><span class="place">iSchool</span></li>
+          <li><span class="period">2024 to Jan 2026</span><span>Project coordinator, Digital Egypt Pioneers Initiative</span><span class="place">EYouth, with MCIT</span></li>
+          <li><span class="period"><span class="dot"></span>2024 to now</span><span>AI instructor and problem solving coach</span><span class="place">Coach Academy</span></li>
+          <li><span class="period">2024</span><span>NLP engineer, intern</span><span class="place">SMSM, Cairo</span></li>
+          <li><span class="period">2023</span><span>Python, robotics and AI instructor</span><span class="place">Stemate, Banha</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="tools">
+      <div class="rail" aria-hidden="true">05</div>
+      <div>
+        <h2>Tools</h2>
+        <ul class="rows rows-tools">
+          <li><span class="k">Languages</span><span>Python, C++, SQL</span></li>
+          <li><span class="k">Machine learning</span><span>PyTorch, TensorFlow, Transformers, NLTK, OpenCV, YOLOv8, feature engineering, cross-validation, model evaluation</span></li>
+          <li><span class="k">LLM systems</span><span>LangGraph, LangChain, RAG, prompt engineering, QLoRA, PEFT, ChromaDB, Qdrant, FastAPI, Streamlit, Docker, PostgreSQL</span></li>
+          <li><span class="k">Data</span><span>pandas, NumPy, Power BI, Tableau, Excel, Git and GitHub, Jupyter Notebook, VS Code</span></li>
+          <li><span class="k">Teaching</span><span>Curriculum and session design, lab facilitation, assessment design, LMS administration, instructor mentoring, live session quality review, student project supervision, competitive programming coaching</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="study">
+      <div class="rail" aria-hidden="true">06</div>
+      <div>
+        <h2>Study</h2>
+        <ul class="rows rows-study">
+          <li><span class="period">2025 to now</span><span>MSc, Artificial Intelligence</span><span class="place">Banha University, in progress</span></li>
+          <li><span class="period">2020 to 2024</span><span>BSc, Computer Science and Artificial Intelligence</span><span class="place">Banha University, CGPA 3.45 / 4.00</span></li>
+          <li><span class="period">Nov 2024 to May 2025</span><span>Digital Egypt Pioneers Program, Google Data Analyst Specialist</span><span class="place">MCIT</span></li>
+          <li><span class="period">Aug 2023</span><span>Artificial Intelligence Summer Training, 120 hours</span><span class="place">ITIDA and NTI</span></li>
+          <li><span class="period">2023</span><span>Data Analysis Program</span><span class="place">ITIDA, Creativa and TIEC</span></li>
+          <li><span class="period">Jul to Aug 2023</span><span>Data Science Training Course</span><span class="place">Accurate Smart Solutions</span></li>
+          <li><span class="period">2025</span><span>Head of the judging committee, Codeavour and MECaverse</span><span class="place">International competitions</span></li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="close" id="contact">
+    <p class="verdict"><span class="dot"></span>Verdict. Accepted.</p>
+    <ul class="contacts">
+      <li><span class="label">Email</span><a href="mailto:mohamedaymanzoka6@gmail.com">mohamedaymanzoka6@gmail.com</a></li>
+      <li><span class="label">Phone</span><a href="tel:+201064460277">+20 106 446 0277</a></li>
+      <li><span class="label">GitHub</span><a href="https://github.com/MohamedElzoka" target="_blank" rel="noopener">github.com/MohamedElzoka</a></li>
+      <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/mohamed-ayman-elzoka-263047346" target="_blank" rel="noopener">linkedin.com/in/mohamed-ayman-elzoka-263047346</a></li>
+    </ul>
+    <p class="colophon"><span>Last updated 24 December 2026.</span><span>Email reaches me fastest.</span></p>
+  </section>
+
+</div>
+</body>
+</html>
