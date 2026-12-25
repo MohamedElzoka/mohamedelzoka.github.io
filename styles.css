@@ -771,6 +771,13 @@ figure { margin: 0; }
   line-height: 24px;
   color: var(--ink-2);
 }
+.paper .abstract {
+  margin: 14px 0 0;
+  font-size: 16.5px;
+  line-height: 26px;
+  color: var(--ink);
+  max-width: 68ch;
+}
 .paper .status {
   display: inline-block;
   margin-right: 8px;
@@ -887,6 +894,7 @@ figure { margin: 0; }
   .minor .repo, .minor .repo-none { text-align: left; }
   .paper .title { font-size: 20px; max-width: none; }
   .paper .where { font-size: 14px; line-height: 22px; }
+  .paper .abstract { margin-top: 12px; font-size: 15px; line-height: 24px; }
 
   .contacts { grid-template-columns: 1fr; gap: 0; }
   .contacts li { grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding: 10px 0; font-size: 14px; line-height: 21px; }
