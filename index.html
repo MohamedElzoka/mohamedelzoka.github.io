@@ -42,7 +42,7 @@
       </li>
       <li>
         <span class="label">Measured</span>
-        <p class="lg-fig">FinRAG 14 of 20.<br>DEPI 15 of 20.</p>
+        <p class="lg-fig">FinRAG 16 of 20.<br>DEPI 15 of 20.</p>
         <p class="lg-note">Answers fully supported by the retrieved source, 20 questions on each. Five more DEPI answers held on the main point.</p>
         <a class="lg-link" href="#work">Selected work</a>
       </li>
@@ -109,8 +109,8 @@
         <article class="proj">
           <div class="proj-head"><h3>FinRAG</h3></div>
           <p>Question answering over financial documents. Six agents plan the search, retrieve from ChromaDB, read the passages with a fine-tuned LLaMA 3, check the answer against the sources, and only then write it out with the citations behind it.</p>
-          <p class="result"><b>Tested</b>On 20 questions over a public 10-K: 14 answers fully supported by the retrieved source.</p>
-          <p class="note">Corpus: Apple's FY2026 Form 10-K from SEC EDGAR. Generation runs against a hosted model; the local fine-tuned LLaMA 3 weights need a GPU.</p>
+          <p class="result"><b>Tested</b>On 20 questions over a public 10-K: 16 answers fully supported by the retrieved source.</p>
+          <p class="note">Corpus: Apple's FY2026 Form 10-K from SEC EDGAR. Generation runs against a hosted model, and this measurement used qwen3.8-27b on Groq because the gpt-oss-120b daily allowance was already spent; the local fine-tuned LLaMA 3 weights need a GPU.</p>
           <p class="meta">LLaMA 3 · LangGraph · ChromaDB · FastAPI · Streamlit · <a class="repo" href="https://github.com/MohamedElzoka/FinRAG-Agentic-Financial-Intelligence-System" target="_blank" rel="noopener">Repository</a></p>
           <p class="need"><b>To run</b>Gated LLaMA 3 weights, a GPU and a Hugging Face token.</p>
           <figure>
