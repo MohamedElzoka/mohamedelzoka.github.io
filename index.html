@@ -145,13 +145,13 @@
         </article>
 
         <figure class="shot">
-          <img src="assets/dashboard-summary.png" alt="The Power BI executive summary: 74K total listings, 147.93K average annual rent, 98.00K median rent, 21.26 percent furnished, 52 median days on market, with listings by city and average rent by property type.">
-          <figcaption class="caption"><b>Figure 2</b> The dashboard, running. 74K listings, average annual rent 147.93K, median 98.00K, 52 days on market, and a filter panel that drives every visual on the page.<span class="swipe">Swipe the image to see the whole report.</span></figcaption>
+          <a class="zoom" href="assets/dashboard-summary.png" target="_blank" rel="noopener"><img src="assets/dashboard-summary.png" alt="The Power BI executive summary: 74K total listings, 147.93K average annual rent, 98.00K median rent, 21.26 percent furnished, 52 median days on market, with listings by city and average rent by property type."></a>
+          <figcaption class="caption"><b>Figure 2</b> The dashboard, running. 74K listings, average annual rent 147.93K, median 98.00K, 52 days on market, and a filter panel that drives every visual on the page.<span class="swipe">Tap the image to open it full size.</span></figcaption>
         </figure>
 
         <figure class="shot">
-          <img src="assets/dashboard-geography.png" alt="The geographic view: a map of the United Arab Emirates with listings plotted, average rent by location as a bar chart, and a table of listings, rent and days on market by emirate.">
-          <figcaption class="caption"><b>Figure 3</b> The same model by location: 73,742 listings across the emirates, Dubai at 34,250. Average rent by district, days on market, price per square foot.<span class="swipe">Swipe the image to see the whole report.</span></figcaption>
+          <a class="zoom" href="assets/dashboard-geography.png" target="_blank" rel="noopener"><img src="assets/dashboard-geography.png" alt="The geographic view: a map of the United Arab Emirates with listings plotted, average rent by location as a bar chart, and a table of listings, rent and days on market by emirate."></a>
+          <figcaption class="caption"><b>Figure 3</b> The same model by location: 73,742 listings across the emirates, Dubai at 34,250. Average rent by district, days on market, price per square foot.<span class="swipe">Tap the image to open it full size.</span></figcaption>
         </figure>
 
         <h3 class="minor-head">Also shipped</h3>
@@ -192,6 +192,8 @@
       <div class="rail" aria-hidden="true">04</div>
       <div>
         <h2>How I teach</h2>
+        <details class="fold" open>
+        <summary><span class="label">Three points</span><span class="fold-cue"><span class="o">Open</span><span class="c">Close</span></span></summary>
         <ul class="method">
           <li>
             <span class="n">1</span>
@@ -215,6 +217,7 @@
             </div>
           </li>
         </ul>
+        </details>
       </div>
     </section>
 
@@ -238,6 +241,8 @@
       <div class="rail" aria-hidden="true">06</div>
       <div>
         <h2>Tools</h2>
+        <details class="fold" open>
+        <summary><span class="label">Five groups</span><span class="fold-cue"><span class="o">Open</span><span class="c">Close</span></span></summary>
         <ul class="rows rows-tools">
           <li><span class="k">Languages</span><span>Python, C++, SQL</span></li>
           <li><span class="k">Machine learning</span><span>PyTorch, TensorFlow, Transformers, NLTK, OpenCV, YOLOv8, feature engineering, cross-validation, model evaluation</span></li>
@@ -245,6 +250,7 @@
           <li><span class="k">Data</span><span>pandas, NumPy, Power BI, Tableau, Excel, Git and GitHub, Jupyter Notebook, VS Code</span></li>
           <li><span class="k">Teaching</span><span>Curriculum and session design, lab facilitation, assessment design, LMS administration, instructor mentoring, live session quality review, student project supervision, competitive programming coaching</span></li>
         </ul>
+        </details>
       </div>
     </section>
 
@@ -252,6 +258,8 @@
       <div class="rail" aria-hidden="true">07</div>
       <div>
         <h2>Study</h2>
+        <details class="fold" open>
+        <summary><span class="label">Six entries</span><span class="fold-cue"><span class="o">Open</span><span class="c">Close</span></span></summary>
         <ul class="rows rows-study">
           <li><span class="period">2025 to now</span><span>MSc, Artificial Intelligence</span><span class="place">Banha University, in progress</span></li>
           <li><span class="period">2020 to 2024</span><span>BSc, Computer Science and Artificial Intelligence</span><span class="place">Banha University, CGPA 3.45 / 4.00</span></li>
@@ -260,6 +268,7 @@
           <li><span class="period">2023</span><span>Data Analysis Program</span><span class="place">ITIDA, Creativa and TIEC</span></li>
           <li><span class="period">Jul to Aug 2023</span><span>Data Science Training Course</span><span class="place">Accurate Smart Solutions</span></li>
         </ul>
+        </details>
       </div>
     </section>
 
@@ -277,5 +286,18 @@
   </section>
 
 </div>
+<script>
+(function () {
+  var folds = document.querySelectorAll('details.fold');
+  if (!folds.length || !window.matchMedia) return;
+  var mq = window.matchMedia('(max-width: 720px)');
+  function sync() {
+    for (var i = 0; i < folds.length; i++) folds[i].open = !mq.matches;
+  }
+  sync();
+  if (mq.addEventListener) mq.addEventListener('change', sync);
+  else if (mq.addListener) mq.addListener(sync);
+})();
+</script>
 </body>
 </html>
