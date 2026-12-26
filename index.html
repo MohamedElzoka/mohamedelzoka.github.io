@@ -34,6 +34,29 @@
     </figure>
   </header>
 
+  <div class="bar" id="bar">
+    <div class="bar-inner">
+      <p class="bar-now">
+        <span class="bar-num" id="barNum">01</span>
+        <span class="bar-name" id="barName">What I do</span>
+      </p>
+      <button class="bar-toc" id="barToc" type="button" aria-expanded="false" aria-controls="barList">Contents<span class="chev" aria-hidden="true"></span></button>
+    </div>
+    <span class="bar-track" aria-hidden="true"><span class="bar-fill" id="barFill"></span></span>
+    <nav class="bar-list" id="barList" aria-label="Contents">
+      <ul>
+        <li><a href="#now"><span>01</span>What I do</a></li>
+        <li><a href="#work"><span>02</span>Selected work</a></li>
+        <li><a href="#research"><span>03</span>Research</a></li>
+        <li><a href="#teach"><span>04</span>How I teach</a></li>
+        <li><a href="#record"><span>05</span>Where I have worked</a></li>
+        <li><a href="#tools"><span>06</span>Tools</a></li>
+        <li><a href="#study"><span>07</span>Study</a></li>
+        <li><a href="#contact"><span>08</span>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
   <section class="ledger" aria-label="At a glance">
     <ul>
       <li>
@@ -57,24 +80,11 @@
     </ul>
   </section>
 
-  <nav class="toc" aria-label="Contents">
-    <span class="label">Contents</span>
-    <ul>
-      <li><a href="#now"><span>01</span>What I do</a></li>
-      <li><a href="#work"><span>02</span>Selected work</a></li>
-      <li><a href="#research"><span>03</span>Research</a></li>
-      <li><a href="#teach"><span>04</span>How I teach</a></li>
-      <li><a href="#record"><span>05</span>Where I have worked</a></li>
-      <li><a href="#tools"><span>06</span>Tools</a></li>
-      <li><a href="#study"><span>07</span>Study</a></li>
-    </ul>
-  </nav>
-
   <section class="problem" aria-label="The problem">
     <div class="problem-inner">
       <span class="label">Problem A</span>
       <h2>Two jobs,<br>one person.</h2>
-      <p class="problem-line">A first-year lab that needs a teacher, and a retrieval pipeline that needs an engineer. Both, from one person, one calendar, two cities.</p>
+      <p class="problem-line">A lab of undergraduates and master's students that needs a teacher, and a retrieval pipeline that needs an engineer. Both, from one person, one calendar, two cities.</p>
     </div>
   </section>
 
@@ -91,7 +101,7 @@
               <li><b>Three years</b><span>teaching</span></li>
               <li><b>1,000+</b><span>students trained</span></li>
             </ul>
-            <p>Over a thousand students trained across Egypt's MCIT programmes, May University and Coach Academy. I am a teaching assistant in the Faculty of Computers and Artificial Intelligence at May University in Cairo, since September 2026, where I take the Python and AI labs, write the practice sets and answer keys, set the assessments and grade what comes back. I also lead Conestella, the faculty's competitive programming community, and prepare its teams for the ICPC, as I do for my Coach Academy students.</p>
+            <p>Over a thousand students trained across Egypt's MCIT programmes, May University and Coach Academy. I am a teaching assistant in the Faculty of Computers and Artificial Intelligence at May University in Cairo, since September 2026, where I take the Python and AI labs, write the practice sets and answer keys, set the assessments and grade what comes back. I teach across the undergraduate years, and I also help master's students with their work. I lead Conestella, the faculty's competitive programming community, and prepare its teams for the ICPC, as I do for my Coach Academy students.</p>
             <p>Since June 2026 I have mentored the instructors who deliver Egypt's MCIT programmes DEMI and DECI at iSchool, sitting in on their live sessions and writing up what to change.</p>
           </div>
           <div>
@@ -300,6 +310,148 @@
   sync();
   if (mq.addEventListener) mq.addEventListener('change', sync);
   else if (mq.addListener) mq.addListener(sync);
+})();
+
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.className += ' js';
+
+  var bar = document.getElementById('bar');
+  var barFill = document.getElementById('barFill');
+  var barToc = document.getElementById('barToc');
+  var barList = document.getElementById('barList');
+  var barNum = document.getElementById('barNum');
+  var barName = document.getElementById('barName');
+  var cover = document.querySelector('.cover');
+
+  var sections = [].slice.call(document.querySelectorAll('.sec, .close')).map(function (el) {
+    var rail = el.querySelector('.rail');
+    var head = el.querySelector('h2, .verdict');
+    return {
+      el: el,
+      num: rail ? rail.textContent.replace(/\s+/g, '') : '08',
+      name: el.id === 'contact' ? 'Contact' : (head ? head.textContent.replace(/\s+/g, ' ').trim() : '')
+    };
+  });
+
+  [['.cover', '', 'Cover'], ['.ledger', '', 'At a glance'], ['.problem', '', 'Problem A']]
+    .reverse()
+    .forEach(function (stop) {
+      var el = document.querySelector(stop[0]);
+      if (el) sections.unshift({ el: el, num: stop[1], name: stop[2] });
+    });
+
+  var links = barList ? [].slice.call(barList.querySelectorAll('a')) : [];
+
+  function currentIndex() {
+    var line = 56;
+    var i = -1;
+    for (var k = 0; k < sections.length; k++) {
+      if (sections[k].el.getBoundingClientRect().top - line <= 0) i = k;
+    }
+    return i;
+  }
+
+  var lastIndex = -2;
+  function paint() {
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (barFill) barFill.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, Math.max(0, y / h)) : 0) + ')';
+
+    var i = currentIndex();
+    if (i !== lastIndex) {
+      lastIndex = i;
+      var cur = sections[i];
+      if (barNum) barNum.textContent = cur ? cur.num : '';
+      if (barName) barName.textContent = cur ? cur.name : '';
+      for (var k = 0; k < links.length; k++) {
+        var on = cur && cur.el.id && links[k].getAttribute('href') === '#' + cur.el.id;
+        if (on) links[k].setAttribute('aria-current', 'true');
+        else links[k].removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function setBar(show) {
+    if (!bar) return;
+    bar.classList.toggle('is-on', show);
+    if (!show) setPanel(false);
+  }
+
+  function setPanel(open) {
+    if (!bar || !barToc) return;
+    bar.setAttribute('data-open', open ? 'true' : 'false');
+    barToc.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (barToc) {
+    barToc.addEventListener('click', function () {
+      setPanel(bar.getAttribute('data-open') !== 'true');
+    });
+    for (var n = 0; n < links.length; n++) {
+      links[n].addEventListener('click', function () { setPanel(false); });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setPanel(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (bar.getAttribute('data-open') === 'true' && !bar.contains(e.target)) setPanel(false);
+    });
+  }
+
+  if (cover && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      setBar(!entries[0].isIntersecting);
+    }, { threshold: 0 }).observe(cover);
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      paint();
+      if (!('IntersectionObserver' in window) && cover) {
+        setBar(cover.getBoundingClientRect().bottom < 0);
+      }
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  paint();
+
+  if (reduce) return;
+
+  var reveals = [].slice.call(document.querySelectorAll('.sec h2, .close .verdict, .body figure'));
+  if ('IntersectionObserver' in window) {
+    var rio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        rio.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    reveals.forEach(function (el) {
+      el.classList.add('reveal');
+      rio.observe(el);
+    });
+  }
+
+  /* reduced motion stops above: reveals stay visible, pipeline keeps its static figure */
+  var pipe = document.querySelector('.pipeline');
+  if (pipe && 'IntersectionObserver' in window) {
+    var cells = [].slice.call(pipe.children);
+    var pio = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      pio.disconnect();
+      cells.forEach(function (c, i) {
+        window.setTimeout(function () { c.classList.add('lit'); }, 140 + i * 150);
+      });
+    }, { threshold: 0.35 });
+    pio.observe(pipe);
+  }
 })();
 </script>
 </body>
